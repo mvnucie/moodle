@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Set up your Moodle gradebook at MVNU, organize and weight grade items, and check that course totals match your syllabus.">
+  <title>How do I set up my gradebook? | MVNU Moodle FAQ</title>
+  <style>
+    :root {
+      /* MVNU brand palette */
+      --unity: #002855;
+      --unity-dark: #00142b;
+      --purpose: #ffffff;
+      --expand: #00a9e0;
+      --expand-dark: #006b8e;
+      --drive: #046a38;
+      --explore: #f1c400;
+      --ink: #17324a;
+      --muted: #536b7d;
+      --line: #cedae3;
+      --paper: #ffffff;
+      --page: #f2f7fa;
+      --warning-bg: #fff9dc;
+      --warning-line: #f1c400;
+      --soft-blue: #eaf7fc;
+      --soft-teal: #eef8f7;
+      --shadow: 0 12px 32px rgba(0, 40, 85, 0.1);
+      --radius: 14px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 1.25rem;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--expand-dark);
+      text-decoration-thickness: 0.09em;
+      text-underline-offset: 0.16em;
+    }
+
+    a:hover {
+      color: var(--drive);
+    }
+
+    a:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--explore);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 100;
+      padding: 0.65rem 0.9rem;
+      color: var(--unity);
+      background: #fff;
+      border: 2px solid var(--explore);
+      border-radius: 6px;
+      transform: translateY(-150%);
+      transition: transform 0.15s ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .site-header {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      background:
+        repeating-linear-gradient(135deg, transparent 0 25px, rgba(0, 169, 224, 0.12) 25px 26px),
+        var(--unity);
+      border-bottom: 6px solid var(--expand);
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: clamp(1.8rem, 5vw, 3.4rem) 0 clamp(2rem, 5vw, 3.6rem);
+    }
+
+    .eyebrow {
+      margin: 0 0 0.65rem;
+      color: var(--expand);
+      font-size: 0.82rem;
+      font-weight: 750;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--unity);
+      font-family: inherit;
+      font-weight: 750;
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+
+    h1 {
+      max-width: 940px;
+      margin: 0;
+      color: #fff;
+      font-size: clamp(2rem, 4.7vw, 3.75rem);
+      letter-spacing: -0.025em;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+      width: min(1120px, calc(100% - 2rem));
+      margin: 1.6rem auto 4rem;
+      align-items: start;
+    }
+
+    .toc-enabled .layout {
+      grid-template-columns: minmax(0, 1fr) 260px;
+    }
+
+    main {
+      min-width: 0;
+      padding: clamp(1.35rem, 4vw, 3.5rem);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 1.35rem;
+      color: var(--unity);
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .back-link::before {
+      content: "\2190";
+      color: var(--expand-dark);
+      font-size: 1.15em;
+      line-height: 1;
+    }
+
+    .back-link:hover {
+      color: var(--expand-dark);
+      text-decoration: underline;
+    }
+
+    .article-opening {
+      margin: 0 0 1.1rem;
+      font-size: 1.06rem;
+    }
+
+    .toc {
+      position: sticky;
+      top: 1.25rem;
+      padding: 1.25rem 1.25rem 1.35rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--expand);
+      border-radius: 10px;
+      box-shadow: 0 8px 22px rgba(0, 40, 85, 0.07);
+    }
+
+    .toc[hidden] {
+      display: none;
+    }
+
+    .toc h2 {
+      margin: 0 0 0.65rem;
+      padding: 0;
+      font-size: 0.82rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      border: 0;
+    }
+
+    .toc h2::after {
+      display: none;
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    .toc li + li {
+      margin-top: 0.4rem;
+    }
+
+    .toc a {
+      color: var(--ink);
+      font-size: 0.93rem;
+      text-decoration: none;
+    }
+
+    .toc a:hover {
+      color: var(--expand-dark);
+      text-decoration: underline;
+    }
+
+    section + section {
+      margin-top: 3.25rem;
+      padding-top: 0.25rem;
+    }
+
+    h2 {
+      margin: 0 0 1.1rem;
+      padding-bottom: 0.55rem;
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      border-bottom: 2px solid var(--line);
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 4rem;
+      margin-bottom: -0.65rem;
+      padding-top: 0.55rem;
+      border-bottom: 4px solid var(--expand);
+    }
+
+    h3 {
+      margin: 2rem 0 0.6rem;
+      font-size: clamp(1.2rem, 2.2vw, 1.48rem);
+    }
+
+    p {
+      margin: 0.7rem 0 1rem;
+    }
+
+    ul,
+    ol {
+      padding-left: 1.4rem;
+    }
+
+    li + li {
+      margin-top: 0.35rem;
+    }
+
+    strong {
+      color: var(--unity);
+    }
+
+    .callout {
+      margin: 1.5rem 0;
+      padding: 1rem 1.15rem;
+      background: var(--warning-bg);
+      border-left: 5px solid var(--warning-line);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .callout p:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-list {
+      display: grid;
+      gap: 1.3rem;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: steps;
+    }
+
+    .step {
+      position: relative;
+      padding: 1.4rem 1.35rem 1.5rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      counter-increment: steps;
+    }
+
+    .step::before {
+      content: counter(steps);
+      position: absolute;
+      top: 1.15rem;
+      left: 1.15rem;
+      display: grid;
+      width: 2.25rem;
+      height: 2.25rem;
+      place-items: center;
+      color: var(--unity);
+      background: var(--expand);
+      border-radius: 50%;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .step h3 {
+      display: flex;
+      min-height: 2.25rem;
+      margin: 0 0 0.7rem 3rem;
+      align-items: center;
+    }
+
+    .path,
+    code {
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    code {
+      padding: 0.1rem 0.28rem;
+      color: var(--unity);
+      background: #f0f4f7;
+      border-radius: 4px;
+    }
+
+    .menu-path {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin: 0.3rem 0;
+      padding: 0.45rem 0.7rem;
+      color: var(--unity);
+      background: var(--soft-teal);
+      border: 1px solid #b9dcda;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    figure.screenshot {
+      margin: 1.3rem 0 0;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #cbd7dd;
+      border-radius: 10px;
+    }
+
+    .screenshot-media {
+      background: #eef3f5;
+    }
+
+    figure.screenshot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figure.screenshot img[hidden] {
+      display: none;
+    }
+
+    .image-placeholder {
+      display: grid;
+      min-height: clamp(220px, 38vw, 410px);
+      padding: 2rem;
+      place-items: center;
+      color: #4d606c;
+      background:
+        linear-gradient(135deg, rgba(0, 40, 85, 0.04) 25%, transparent 25%) 0 0 / 22px 22px,
+        linear-gradient(315deg, rgba(0, 169, 224, 0.05) 25%, transparent 25%) 0 0 / 22px 22px,
+        #eef3f5;
+      text-align: center;
+    }
+
+    figure.screenshot img:not([hidden]) + .image-placeholder {
+      display: none;
+    }
+
+    .placeholder-inner {
+      max-width: 34rem;
+      padding: 1.25rem;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px dashed #9fb0ba;
+      border-radius: 9px;
+    }
+
+    .placeholder-label {
+      display: block;
+      color: var(--unity);
+      font-size: 1.05rem;
+      font-weight: 750;
+    }
+
+    .placeholder-file {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.88rem;
+      overflow-wrap: anywhere;
+    }
+
+    figcaption {
+      padding: 0.75rem 1rem;
+      color: var(--muted);
+      background: #fff;
+      border-top: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+
+    .subsection {
+      margin-top: 1.6rem;
+      padding: 1.2rem 1.25rem 1.3rem;
+      background: #fbfcfc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .subsection h3 {
+      margin-top: 0;
+    }
+
+    .issue-box {
+      margin-top: 1.25rem;
+      padding: 1.2rem 1.25rem;
+      background: var(--warning-bg);
+      border: 1px solid #ebd292;
+      border-radius: 10px;
+    }
+
+    .issue-box h3 {
+      margin-top: 0;
+    }
+
+    .video-panel {
+      overflow: hidden;
+      background: var(--soft-blue);
+      border: 1px solid #afd8e8;
+      border-radius: 11px;
+    }
+
+    .video-placeholder {
+      display: grid;
+      min-height: 235px;
+      padding: clamp(1.5rem, 5vw, 2.75rem);
+      place-items: center;
+      text-align: center;
+    }
+
+    .video-placeholder-inner {
+      max-width: 38rem;
+    }
+
+    .video-icon {
+      display: grid;
+      width: 3.5rem;
+      height: 3.5rem;
+      margin: 0 auto 1rem;
+      place-items: center;
+      color: #fff;
+      background: var(--unity);
+      border-radius: 50%;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .video-placeholder h3 {
+      margin: 0 0 0.45rem;
+    }
+
+    .video-placeholder p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #000;
+    }
+
+    .video-frame[hidden] {
+      display: none;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .contact-box {
+      padding: clamp(1.35rem, 4vw, 2rem);
+      color: #fff;
+      background:
+        repeating-linear-gradient(135deg, transparent 0 24px, rgba(0, 169, 224, 0.12) 24px 25px),
+        var(--unity);
+      border-top: 6px solid var(--expand);
+      border-radius: 12px;
+    }
+
+    .contact-box h2 {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .contact-box h2::after {
+      border-color: var(--expand);
+    }
+
+    .contact-box a {
+      color: #fff;
+      font-weight: 750;
+    }
+
+    .contact-box strong {
+      color: inherit;
+    }
+
+    .contact-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-navigation {
+      margin-top: 2.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .article-navigation .back-link {
+      margin: 0;
+    }
+
+    .site-footer {
+      padding: 1.3rem 1rem 2rem;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 880px) {
+      .toc-enabled .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .toc {
+        position: static;
+        grid-row: 1;
+      }
+
+      main {
+        grid-row: 2;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        font-size: 0.97rem;
+      }
+
+      .header-inner,
+      .layout {
+        width: min(100% - 1rem, 1120px);
+      }
+
+      .layout {
+        margin-top: 0.5rem;
+        gap: 0.75rem;
+      }
+
+      main,
+      .toc {
+        border-radius: 8px;
+      }
+
+      .step {
+        padding: 1.2rem 1rem 1.3rem;
+      }
+
+      .step::before {
+        left: 0.9rem;
+      }
+
+      .step h3 {
+        margin-left: 2.8rem;
+      }
+
+      .image-placeholder {
+        min-height: 190px;
+        padding: 1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        font-size: 10.5pt;
+      }
+
+      .site-header {
+        color: #000;
+        background: #fff;
+        border-bottom: 3px solid #000;
+      }
+
+      .site-header h1,
+      .site-header .eyebrow {
+        color: #000;
+      }
+
+      .header-inner {
+        padding: 1rem 0;
+      }
+
+      .layout,
+      .toc-enabled .layout {
+        display: block;
+        width: 100%;
+        margin: 0;
+      }
+
+      main {
+        padding: 1rem 0;
+        border: 0;
+        box-shadow: none;
+      }
+
+      .toc,
+      .back-link,
+      .video-section,
+      .site-footer {
+        display: none;
+      }
+
+      .step,
+      .subsection,
+      .issue-box,
+      figure.screenshot {
+        break-inside: avoid;
+      }
+
+      a {
+        color: inherit;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="eyebrow">MVNU Moodle FAQ</p>
+      <h1>How do I set up my gradebook?</h1>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main id="main-content">
+      <!-- This link intentionally opens in the same window. -->
+      <a class="back-link" href="https://courses.mvnu.edu/course/view.php?id=12705">Back to Moodle FAQ</a>
+
+      <p class="article-opening">Whether you're setting up a new course, importing content from a previous semester, or checking your gradebook before submitting final grades, use your syllabus as the reference. The steps below help you set up your gradebook and verify that Moodle calculates grades according to your grading breakdown.</p>
+
+      <section id="open-gradebook-setup" data-toc="Open Gradebook setup" aria-labelledby="open-gradebook-setup-heading">
+        <h2 id="open-gradebook-setup-heading">Open Gradebook Setup</h2>
+        <p>In your course, go to <span class="menu-path" aria-label="Grades, then Gradebook setup"><strong>Grades</strong> → <strong>Gradebook setup</strong></span> using the gradebook menu. Graded activities such as assignments and quizzes already have grade items here. If you copied the course, review the existing categories and items against your current syllabus before adding anything.</p>
+      </section>
+
+      <section id="calculation-method" data-toc="Choose a calculation method" aria-labelledby="calculation-method-heading">
+        <h2 id="calculation-method-heading">Choose How Moodle Calculates the Course Total</h2>
+        <p>In the top row that displays your course name, open the three-dot menu in the <strong>Actions</strong> column and select <strong>Edit category</strong>. In the dialog, choose an <strong>Aggregation</strong> method that matches your syllabus, then select <strong>Save</strong>.</p>
+
+        <!-- SCREENSHOT 01 START: Remove this entire figure block if the image is not needed. -->
+        <figure class="screenshot" data-screenshot-number="01">
+          <div class="screenshot-media">
+            <img src="images/01.png" alt="Top course-name row in Gradebook setup, with Edit category visible in its three-dot Actions menu" decoding="async" onerror="this.hidden=true">
+            <div class="image-placeholder" role="img" aria-label="Screenshot placeholder showing the top course row with Edit category open">
+              <div class="placeholder-inner">
+                <span class="placeholder-label">Screenshot 01: Edit the main course category</span>
+                <span class="placeholder-file path">images/01.png</span>
+              </div>
+            </div>
+          </div>
+          <figcaption>Open the menu on the row with the course name. The <strong>Course total</strong> row has a separate menu.</figcaption>
+        </figure>
+        <!-- SCREENSHOT 01 END -->
+
+        <ul>
+          <li><strong>Natural</strong> with automatic weights works well for points-based grading because each item counts according to its maximum point value. For example, 80 out of 100 on one item and 45 out of 50 on another give a total of 125 out of 150. Manually adjusting weights changes how much the items count.</li>
+          <li><strong>Weighted mean of grades</strong> lets you assign a share of the course grade to each category. Moodle uses weights relative to one another, so they can total any positive amount. If your syllabus lists percentages, enter those numbers for a setup that's easy to verify. For example, you can set Exams to 40%, Assignments to 35%, and Participation to 25%.</li>
+        </ul>
+        <p><strong>Simple weighted mean of grades</strong> uses the available points to determine the weight of each item or category total at that level. Use <strong>Weighted mean of grades</strong> if you need to enter the syllabus weights directly.</p>
+      </section>
+
+      <section id="organize-gradebook" data-toc="Organize the gradebook" aria-labelledby="organize-gradebook-heading">
+        <h2 id="organize-gradebook-heading">Organize Your Gradebook</h2>
+        <h3>Create Categories</h3>
+        <p>Above the grade item table, go to <span class="menu-path" aria-label="Add, then Add category"><strong>Add</strong> → <strong>Add category</strong></span>. Enter a <strong>Category name</strong> such as Exams or Assignments. For items that should count according to their point values within the category, set its <strong>Aggregation</strong> to <strong>Natural</strong> and leave the item weights automatic. Select <strong>Save</strong>.</p>
+
+        <h3>Move an Individual Grade Item</h3>
+        <p>Select the up-and-down <strong>Move</strong> icon beside the item name. On the next screen, select the <strong>Move to here</strong> target at the position you want, either within the same category or inside a different one.</p>
+
+        <!-- SCREENSHOT 02 START: Remove this entire figure block if the image is not needed. -->
+        <figure class="screenshot" data-screenshot-number="02">
+          <div class="screenshot-media">
+            <img src="images/02.png" alt="Gradebook setup in move mode, with Move to here targets between item rows and inside a category" loading="lazy" decoding="async" onerror="this.hidden=true">
+            <div class="image-placeholder" role="img" aria-label="Screenshot placeholder showing Move to here targets between grade items">
+              <div class="placeholder-inner">
+                <span class="placeholder-label">Screenshot 02: Choose the new position</span>
+                <span class="placeholder-file path">images/02.png</span>
+              </div>
+            </div>
+          </div>
+          <figcaption>Use the target where you want the grade item to appear.</figcaption>
+        </figure>
+        <!-- SCREENSHOT 02 END -->
+
+        <h3>Move Several Items into a Category</h3>
+        <p>Check the boxes to the left of the item names. Select <strong>Move</strong> in the <strong>Bulk actions</strong> toolbar that appears at the bottom of the screen. In the <strong>Move items</strong> dialog, select the destination category and then select <strong>Move</strong>.</p>
+
+        <!-- SCREENSHOT 03 START: Remove this entire figure block if the image is not needed. -->
+        <figure class="screenshot" data-screenshot-number="03">
+          <div class="screenshot-media">
+            <img src="images/03.png" alt="Gradebook setup with item checkboxes selected and the Bulk actions toolbar showing Move" loading="lazy" decoding="async" onerror="this.hidden=true">
+            <div class="image-placeholder" role="img" aria-label="Screenshot placeholder showing selected grade items and the Move button in the Bulk actions toolbar">
+              <div class="placeholder-inner">
+                <span class="placeholder-label">Screenshot 03: Move several items to a category</span>
+                <span class="placeholder-file path">images/03.png</span>
+              </div>
+            </div>
+          </div>
+          <figcaption>The toolbar appears when you select grade items.</figcaption>
+        </figure>
+        <!-- SCREENSHOT 03 END -->
+      </section>
+
+      <section id="weight-categories" data-toc="Weight categories" aria-labelledby="weight-categories-heading">
+        <h2 id="weight-categories-heading">Weight Categories to Match Your Syllabus</h2>
+        <p>When the course category uses <strong>Weighted mean of grades</strong>, enter the syllabus weights in the <strong>Weights</strong> column for the categories directly under the course. For example, enter <strong>40</strong>, <strong>35</strong>, and <strong>25</strong> for Exams, Assignments, and Participation. Select <strong>Save changes</strong> below the table.</p>
+
+        <!-- SCREENSHOT 04 START: Remove this entire figure block if the image is not needed. -->
+        <figure class="screenshot" data-screenshot-number="04">
+          <div class="screenshot-media">
+            <img src="images/04.png" alt="Gradebook setup showing course-level category weights of 40, 35, and 25 in the Weights column" loading="lazy" decoding="async" onerror="this.hidden=true">
+            <div class="image-placeholder" role="img" aria-label="Screenshot placeholder showing three course-level categories with their syllabus weights">
+              <div class="placeholder-inner">
+                <span class="placeholder-label">Screenshot 04: Review course category weights</span>
+                <span class="placeholder-file path">images/04.png</span>
+              </div>
+            </div>
+          </div>
+          <figcaption>Apply the syllabus weights to the course-level categories.</figcaption>
+        </figure>
+        <!-- SCREENSHOT 04 END -->
+
+        <p>Course-level weights apply to everything directly under the course category. A grade item left outside its intended category can affect the course total directly, even when the category weights match the syllabus.</p>
+        <p>A category's weight determines its share of the course total. Its own <strong>Aggregation</strong> setting determines how grades within it combine. For example, within an Assignments category set to <strong>Natural</strong> with automatic weights, a 100-point assignment counts twice as much as a 50-point assignment.</p>
+      </section>
+
+      <section id="extra-credit-and-dropped-grades" data-toc="Handle extra credit and dropped grades" aria-labelledby="extra-credit-and-dropped-grades-heading">
+        <h2 id="extra-credit-and-dropped-grades-heading">Handle Extra Credit and Dropped Grades</h2>
+        <h3>Extra Credit</h3>
+        <p>In <strong>Gradebook setup</strong>, find the existing activity or manual grade item. Open the three-dot menu in its <strong>Actions</strong> column and select <strong>Edit grade item</strong>. Look for the <strong>Extra credit</strong> checkbox just above <strong>Grade category</strong> in the initial dialog. Select it and choose <strong>Save</strong>.</p>
+
+        <!-- SCREENSHOT 05 START: Remove this entire figure block if the image is not needed. -->
+        <figure class="screenshot" data-screenshot-number="05">
+          <div class="screenshot-media">
+            <img src="images/05.png" alt="Edit grade item dialog with Extra credit selected just above Grade category" loading="lazy" decoding="async" onerror="this.hidden=true">
+            <div class="image-placeholder" role="img" aria-label="Screenshot placeholder showing the Extra credit checkbox in Edit grade item">
+              <div class="placeholder-inner">
+                <span class="placeholder-label">Screenshot 05: Mark an item as extra credit</span>
+                <span class="placeholder-file path">images/05.png</span>
+              </div>
+            </div>
+          </div>
+          <figcaption>With automatic <strong>Natural</strong> weighting, extra credit adds earned points without adding regular points possible.</figcaption>
+        </figure>
+        <!-- SCREENSHOT 05 END -->
+
+        <p>With <strong>Natural</strong> aggregation and automatic weights, earned extra credit points add to the category total while the regular points possible stay the same. For example, in a course with 500 regular points and a 10-point extra credit item, a student who earns 450 regular points and all 10 extra credit points has 460 out of 500, or 92%.</p>
+        <p>Extra credit applies within the item's parent category. In a weighted gradebook, extra credit in a category changes that category's grade and, in turn, its contribution to the course total. The checkbox is available when the parent category uses a compatible method, such as <strong>Natural</strong> or <strong>Simple weighted mean of grades</strong>. A course using <strong>Weighted mean of grades</strong> can still award extra credit inside a subcategory that uses <strong>Natural</strong>.</p>
+        <p>If the parent category uses <strong>Weighted mean of grades</strong>, the <strong>Extra credit</strong> checkbox is unavailable. For a setup beyond these examples, contact the <a href="#help">Center for Innovative Education</a> before changing how your gradebook calculates grades.</p>
+
+        <h3>Dropping the Lowest Grades</h3>
+        <p>In <strong>Gradebook setup</strong>, open the three-dot <strong>Actions</strong> menu on the category name row and select <strong>Edit category</strong>. In the initial dialog, find <strong>Drop the lowest</strong> below <strong>Exclude empty grades</strong>. Enter the number of grades to drop and select <strong>Save</strong>. If you open the full form with <strong>Show more...</strong>, the same field is under <strong>Grade category</strong> and the button is <strong>Save changes</strong>.</p>
+
+        <!-- SCREENSHOT 06 START: Remove this entire figure block if the image is not needed. -->
+        <figure class="screenshot" data-screenshot-number="06">
+          <div class="screenshot-media">
+            <img src="images/06.png" alt="Edit category dialog for a Natural Quizzes category with Drop the lowest set to 1" loading="lazy" decoding="async" onerror="this.hidden=true">
+            <div class="image-placeholder" role="img" aria-label="Screenshot placeholder showing the Drop the lowest field set to 1 in Edit category">
+              <div class="placeholder-inner">
+                <span class="placeholder-label">Screenshot 06: Drop the lowest grade</span>
+                <span class="placeholder-file path">images/06.png</span>
+              </div>
+            </div>
+          </div>
+          <figcaption>Set how many grades Moodle should drop for each student in this category.</figcaption>
+        </figure>
+        <!-- SCREENSHOT 06 END -->
+
+        <p>For example, if your Quizzes category contains ten equally weighted, 10-point quizzes, enter <strong>1</strong> to have Moodle drop each student's own lowest quiz grade. Under <strong>Natural</strong> aggregation, all four conditions must be met:</p>
+        <ul>
+          <li>All items have equal weights.</li>
+          <li>All items have the same maximum grade.</li>
+          <li>The category contains no subcategories.</li>
+          <li>The category contains no extra credit items.</li>
+        </ul>
+        <p>If <strong>Drop the lowest</strong> is unavailable or disabled, check these conditions first. If you're considering a different aggregation method, check how it would affect the rest of the category's calculations first.</p>
+      </section>
+
+      <section id="manual-grade-items" data-toc="Add a manual grade item" aria-labelledby="manual-grade-items-heading">
+        <h2 id="manual-grade-items-heading">Add a Manual Grade Item</h2>
+        <p>Use a manual grade item to record a grade for work without a graded Moodle activity, such as an in-class presentation. Go to <span class="menu-path" aria-label="Add, then Add grade item"><strong>Add</strong> → <strong>Add grade item</strong></span>. Enter an <strong>Item name</strong>. For points, leave <strong>Grade type</strong> set to <strong>Value</strong> and enter the <strong>Maximum grade</strong>. Choose where it belongs under <strong>Grade category</strong>, then select <strong>Save</strong>.</p>
+      </section>
+
+      <section id="empty-grades" data-toc="Handle missing work" aria-labelledby="empty-grades-heading">
+        <h2 id="empty-grades-heading">Make Sure Missing Work Counts Correctly</h2>
+        <p>Before you fill in blanks or change how they count, check what each blank represents. Look at the activity's submission or grading screen when the reason is unclear.</p>
+        <ul>
+          <li><strong>Unsubmitted work:</strong> The grade may be blank because the student hasn't submitted it. Check the due date and your course policy before assigning a score.</li>
+          <li><strong>Submitted work awaiting grading:</strong> The grade is blank until you record an earned score.</li>
+          <li><strong>Zero:</strong> A recorded score for work that earned no points or for missing work that receives no credit under your course policy.</li>
+          <li><strong>Excused work:</strong> An individual exception that should be left out of that student's calculation.</li>
+        </ul>
+
+        <h3>Option 1: Enter Zeros Through the Activity</h3>
+        <p>When practical, record a zero in the activity's own grading screen. For a Moodle assignment, this keeps grading in the assignment so you can update the score there if you accept a late submission.</p>
+
+        <h3>Option 2: Bulk-Insert Zeros Through Single View</h3>
+        <p>Open <strong>Single view</strong> from the gradebook menu and choose <strong>Grade items</strong>. Select the item, turn on <strong>Edit mode</strong>, and use <strong>Bulk insert grades</strong> to enter <strong>0</strong> for <strong>Empty grades</strong>. See the <a href="https://mvnucie.github.io/moodle/faq/using-single-view-in-the-gradebook/">Single view instructions</a> for the full procedure.</p>
+        <aside class="callout" aria-label="Caution about entering grades in bulk">
+          <p><strong>Review submissions and individual exceptions before filling blanks in bulk.</strong> Moodle applies the same score to empty grade cells whether the work is missing or awaiting grading. Entering or bulk-inserting an activity grade directly in the gradebook creates an override. Later grades entered through the activity won't update the gradebook until the override is removed.</p>
+        </aside>
+
+        <h3>Option 3: Change How Moodle Handles Empty Grades</h3>
+        <p>In <strong>Gradebook setup</strong>, open the three-dot <strong>Actions</strong> menu on the row for the category you want to check. Select <strong>Edit category</strong> and find <strong>Exclude empty grades</strong> just below <strong>Aggregation</strong>. Select <strong>Save</strong> if you make a change.</p>
+
+        <!-- SCREENSHOT 07 START: Remove this entire figure block if the image is not needed. -->
+        <figure class="screenshot" data-screenshot-number="07">
+          <div class="screenshot-media">
+            <img src="images/07.png" alt="Edit category dialog with Exclude empty grades selected just below Aggregation" loading="lazy" decoding="async" onerror="this.hidden=true">
+            <div class="image-placeholder" role="img" aria-label="Screenshot placeholder showing the Exclude empty grades checkbox in Edit category">
+              <div class="placeholder-inner">
+                <span class="placeholder-label">Screenshot 07: Review how a category handles blanks</span>
+                <span class="placeholder-file path">images/07.png</span>
+              </div>
+            </div>
+          </div>
+          <figcaption>Review this setting separately for each category where blank grades affect the total.</figcaption>
+        </figure>
+        <!-- SCREENSHOT 07 END -->
+
+        <ul>
+          <li><strong>Selected:</strong> Moodle omits empty grades from that category's calculation.</li>
+          <li><strong>Unselected:</strong> Moodle calculates empty grades as the minimum grade, normally zero for points-based grading.</li>
+        </ul>
+        <p>For example, with automatic <strong>Natural</strong> weights, a score of 90 out of 100 and a blank on a second 100-point assignment calculate to 90% with empty grades excluded and 45% when both assignments count. The grade cells stay blank in either case.</p>
+        <p>This setting applies to one category at a time. Changing it in the main course category leaves each subcategory's settings and internal calculations as they were. Review each category that contains work you want to check.</p>
+        <p>Clearing the setting can be useful at the end of the semester when every remaining blank should count as zero. Grade submitted work, account for any individual exceptions, and check for work that isn't due yet before using it.</p>
+
+        <h3>Excused Work</h3>
+        <p>In <strong>Single view</strong>, use <strong>Exclude</strong> to mark a grade as excluded when the work is excused for that student. This removes that student's entry from the calculation. <strong>Exclude empty grades</strong> governs how Moodle treats blank cells across a whole category. See <a href="https://mvnucie.github.io/moodle/faq/using-single-view-in-the-gradebook/#exclude-grades">how to exclude an excused item in Single view</a>.</p>
+      </section>
+
+      <section id="check-gradebook" data-toc="Check the gradebook" aria-labelledby="check-gradebook-heading">
+        <h2 id="check-gradebook-heading">Check the Finished Gradebook</h2>
+        <p>Use these checks when you set up or copy a course. Once grades are recorded, check for missing grades and review sample totals before submitting final grades.</p>
+
+        <h3>Gradebook Structure and Calculations</h3>
+        <ul>
+          <li>Confirm that each intended graded activity and manual grade item is present once and in the right category. Check for unused or duplicate items that could affect the course total.</li>
+          <li>Compare the <strong>Max grade</strong> column, category weights, and aggregation methods with the syllabus. For a points-based course, check the <strong>Course total</strong> maximum against the syllabus, accounting for any extra credit or dropped items.</li>
+          <li>Check that <a href="#extra-credit-and-dropped-grades">extra credit and dropped grades</a> work as intended and that each category handles <a href="#empty-grades">empty grades</a> appropriately.</li>
+        </ul>
+        <aside class="callout" aria-label="Warning about hidden grade items">
+          <p><strong>Hiding a grade item from students does not remove it from the gradebook calculation.</strong> Hiding an activity or grade item changes visibility. Review unused assignments you hid after importing a course and make sure the grading structure leaves them out if they shouldn't count. If an item contains student work or grades, contact the <a href="#help">Center for Innovative Education</a> for help choosing how to handle it.</p>
+          <p>The total a student sees may differ from yours. In <strong>Course grade settings</strong>, the <strong>User report</strong> setting <strong>Hide totals if they contain hidden items</strong> controls whether affected totals are hidden, shown with hidden items included, or shown with them excluded.</p>
+        </aside>
+
+        <h3>Completeness and Accuracy of Grades</h3>
+        <ul>
+          <li>Confirm that all submitted work has been graded, including <a href="https://mvnucie.github.io/moodle/faq/manually-grading-quiz-questions/">quiz questions that require manual grading</a> and <a href="https://mvnucie.github.io/moodle/faq/grading-overall-forum-participation/">graded discussion forums</a>.</li>
+          <li>Verify that grades from external tools and publisher integrations have transferred to Moodle.</li>
+          <li>Check for unintended overrides or exclusions in <a href="https://mvnucie.github.io/moodle/faq/using-single-view-in-the-gradebook/">Single view</a>. If a grade entered in an activity or external tool isn't updating, also check whether the grade or grade item is locked. Check for unintended locks on totals as well.</li>
+        </ul>
+
+        <h3>Verify the Calculated Totals</h3>
+        <p>Open <strong>User report</strong> from the gradebook menu. Type a student's name in <strong>Search users</strong> and select the student from the results. Review the grade items, their <strong>Calculated weight</strong> if displayed, the category totals, and the <strong>Course total</strong>.</p>
+        <p>Set <strong>View report as</strong> to <strong>User</strong> to see the report from the student's perspective. Choose <strong>Myself</strong> to compare it with your instructor view, especially if you have hidden items.</p>
+
+   
+
+        <p>Spot-check several students against the syllabus breakdown. If possible, include one who completed all work and one with missing or excused work. That comparison can help you catch differences that show up only when a grade is blank or excluded.</p>
+        <p>If the calculated totals differ from what you expect, contact the <a href="#help">Center for Innovative Education</a> before overriding a category or course total. A manual override can stop that total from recalculating when the underlying grades change and hide the source of the discrepancy.</p>
+      </section>
+
+      <!--
+        VIDEO SETUP: Paste the OneDrive embed URL between the quotation marks in
+        data-video-embed-url below. Leave it empty to show the coming-soon state.
+      -->
+      <section class="video-section" id="video" data-toc="Video walkthrough" data-video-embed-url="" aria-labelledby="video-heading">
+        <h2 id="video-heading">Video Walkthrough</h2>
+        <div class="video-panel">
+          <div class="video-placeholder" data-video-placeholder>
+            <div class="video-placeholder-inner">
+              <span class="video-icon" aria-hidden="true">▶</span>
+              <h3>Video Coming Soon</h3>
+              <p>A video walkthrough is being developed. The written instructions above provide the complete process in the meantime.</p>
+            </div>
+          </div>
+          <div class="video-frame" data-video-frame hidden>
+            <iframe data-video-iframe title="Video walkthrough: setting up a Moodle gradebook" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-box" id="help" data-toc="Need help?" aria-labelledby="help-heading">
+        <h2 id="help-heading">Need Help?</h2>
+        <p>For help with Moodle, email the <strong>Center for Innovative Education</strong> at <a href="mailto:cie@mvnu.edu">cie@mvnu.edu</a>.</p>
+        <p>Please include the course name and a brief description of what you're trying to do or what isn't working. Screenshots are helpful when available.</p>
+      </section>
+
+      <nav class="article-navigation" aria-label="Return to Moodle FAQ">
+        <a class="back-link" href="https://courses.mvnu.edu/course/view.php?id=12705">Back to Moodle FAQ</a>
+      </nav>
+    </main>
+
+    <!-- Built automatically for sufficiently long articles. -->
+    <nav class="toc" data-toc-nav aria-label="On this page" hidden>
+      <h2>On This Page</h2>
+      <ol data-toc-list></ol>
+    </nav>
+  </div>
+
+  <footer class="site-footer">
+    <p>Center for Innovative Education · Mount Vernon Nazarene University</p>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /*
+        Long articles receive an On This Page menu automatically. A page must
+        have at least four marked sections and at least 700 words in <main>.
+      */
+      const minimumHeadings = 4;
+      const minimumWords = 700;
+      const main = document.querySelector("main");
+      const tocNav = document.querySelector("[data-toc-nav]");
+      const tocList = document.querySelector("[data-toc-list]");
+      const tocSections = Array.from(main.querySelectorAll("section[data-toc]"));
+      const wordCount = (main.textContent.match(/\b[\w’'-]+\b/g) || []).length;
+
+      if (tocSections.length >= minimumHeadings && wordCount >= minimumWords) {
+        tocSections.forEach(function (section) {
+          const item = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = "#" + section.id;
+          link.textContent = section.dataset.toc;
+          item.appendChild(link);
+          tocList.appendChild(item);
+        });
+
+        tocNav.hidden = false;
+        document.body.classList.add("toc-enabled");
+      }
+
+      /*
+        The video stays in its coming-soon state until a OneDrive embed URL is
+        added to data-video-embed-url on the Video Walkthrough section.
+      */
+      const videoSection = document.querySelector("[data-video-embed-url]");
+      const embedUrl = videoSection.dataset.videoEmbedUrl.trim();
+
+      if (embedUrl) {
+        const iframe = videoSection.querySelector("[data-video-iframe]");
+        const frame = videoSection.querySelector("[data-video-frame]");
+        const placeholder = videoSection.querySelector("[data-video-placeholder]");
+
+        iframe.src = embedUrl;
+        frame.hidden = false;
+        placeholder.hidden = true;
+      }
+    }());
+  </script>
+</body>
+</html>
