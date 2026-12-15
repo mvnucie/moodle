@@ -563,16 +563,6 @@
 
   <div class="layout">
     <main id="main-content">
-      <section id="before-you-begin" aria-labelledby="before-heading">
-        <h2 id="before-heading">Before You Begin</h2>
-        <p>Importing course content does <strong>not</strong> bring over students, student submissions, grades, or other student data from the previous course.</p>
-        <p>Start in the <strong>new Moodle course site</strong> into which you want to copy content.</p>
-        <p>Identify the previous Moodle course you want to use as your source. In most cases, this will be the most recent version of the course that contains the content and organization you want to reuse.</p>
-        <aside class="callout" aria-label="Important note">
-          <p><strong>Important:</strong> If you have already imported content into the new course, avoid importing the same content a second time unless you specifically intend to do so. Importing the same material again can create duplicate activities, gradebook items, or course sections.</p>
-        </aside>
-      </section>
-
       <section id="import" aria-labelledby="import-heading">
         <h2 id="import-heading">Import Your Course Content</h2>
 
@@ -602,12 +592,10 @@
 
           <li class="step">
             <h3>Select Import</h3>
-            <p>On the Course reuse page, select <strong>Import</strong>.</p>
-            <p>Under <strong>Find a course to import data from</strong>, Moodle will display courses you have taught previously. Locate the course <strong>FROM which</strong> you want to copy your content.</p>
-            <p>If the course is not listed, use the search box. A useful search format is:</p>
-            <p><code>[course number]-[section number].[term]</code></p>
+            <p>On the Course reuse page, select <strong>Import</strong>. Find the previous course from which you want to copy content.</p>
+            <p>If the course isn't listed, use the search box. You can search using the course number, section, and term.</p>
             <p>For example: <code>BIB-1023-1.2025FA</code></p>
-            <p>If you still cannot find the course you need, open the previous course in Moodle, go to <strong>Settings</strong>, and locate its <strong>Course full name</strong> or <strong>Course short name</strong>. Copy one of those exactly and use it as your search term.</p>
+            <p>If you still can't find it, open the previous course and go to <strong>Settings</strong> to find its exact course name or short name.</p>
 
             <figure class="screenshot">
               <div class="screenshot-media">
@@ -644,8 +632,8 @@
 
           <li class="step">
             <h3>Choose What You Want to Import</h3>
-            <p>If you want to copy the <strong>entire course</strong>, leave the import settings selected and choose <strong>Jump to final step</strong>.</p>
-            <p>If you only want to copy selected activities, resources, or sections, choose <strong>Next</strong> instead. Moodle will display the contents of the source course so you can select exactly what you want to import.</p>
+            <p>To import <strong>all course content</strong>, leave the default import settings as they are and select <strong>Jump to final step</strong>.</p>
+            <p>To import only selected activities, resources, or sections, select <strong>Next</strong> and choose the items you want to copy.</p>
 
             <figure class="screenshot">
               <div class="screenshot-media">
@@ -657,71 +645,54 @@
                   </div>
                 </div>
               </div>
-              <figcaption>Choose <strong>Jump to final step</strong> for the entire course or <strong>Next</strong> to select individual content.</figcaption>
+              <figcaption>Choose <strong>Jump to final step</strong> to import all course content or <strong>Next</strong> to select individual content.</figcaption>
             </figure>
           </li>
 
           <li class="step">
             <h3>Allow Moodle to Complete the Import</h3>
-            <p>Moodle will copy the selected content into your new course.</p>
-            <p>Depending on the size of the course, this can take anywhere from a few seconds to several minutes.</p>
-            <p>When the import is complete, return to your course and review the imported content.</p>
+            <p>Depending on the size of your course, the import may take anywhere from a few seconds to several minutes. Once it is complete, return to your course and review the imported content.</p>
           </li>
         </ol>
       </section>
 
       <section id="after-import" aria-labelledby="after-heading">
         <h2 id="after-heading">After the Import</h2>
-        <p class="quick-note">Importing copies the content and settings from the source course. Review the new course and make any changes needed for the semester you are preparing.</p>
 
         <div class="subsection" id="dates">
           <h3>Review and Update Your Dates</h3>
-          <p>Moodle copies the activity dates from the <strong>source course</strong> into the new course.</p>
-          <p>If you are copying a course from a previous semester, those dates <strong>must be updated</strong> for the new semester.</p>
-          <p>If you are copying content between two sections being taught during the same semester, Moodle will copy the dates from the first section. If those same dates apply to the second section, no additional changes are necessary.</p>
-          <p>The easiest way to review and update dates throughout the course is Moodle's <strong>Dates report</strong>:</p>
+          <p>After importing content from a previous semester, review and update your activity dates using Moodle's <strong>Dates report</strong>.</p>
           <p><span class="menu-path" aria-label="More, then Reports, then Dates">More → Reports → Dates</span></p>
-          <p>The Dates report displays dates for assignments, quizzes, forums, and other Moodle activities in one place and allows you to <strong>edit those dates directly from the report</strong>. This is much faster than opening and editing each activity individually.</p>
-          <p>Review the full report and update the dates that need to change before students begin working in the course.</p>
+          <p>The Dates report allows you to review and edit dates for assignments, quizzes, forums, and other activities in one place, rather than opening each activity individually.</p>
         </div>
 
         <div class="subsection" id="course-page">
           <h3>Review the Course Page</h3>
-          <p>Look through each section of the course and make sure:</p>
           <ul>
-            <li>activities and resources appear where you expect them;</li>
-            <li>nothing was accidentally duplicated;</li>
-            <li>old announcements, instructions, or semester-specific information have been updated;</li>
-            <li>activities students should not yet see are appropriately hidden; and</li>
-            <li>activities you intend students to use are present and accessible.</li>
+            <li>Update the syllabus and instructor information.</li>
+            <li>Review course sections, materials, and activities.</li>
+            <li>Update any semester-specific instructions.</li>
+            <li>Check activity visibility and availability.</li>
+            <li>Remove any unintended duplicates.</li>
           </ul>
         </div>
 
         <div class="subsection" id="gradebook">
           <h3>Review the Gradebook</h3>
-          <p>Go to <strong>Grades → Gradebook setup</strong> and review the organization of the gradebook.</p>
-          <p>Check for:</p>
-          <ul>
-            <li>duplicate grade items;</li>
-            <li>obsolete assignments or categories that are no longer being used;</li>
-            <li>unexpected gradebook items; and</li>
-            <li>point values and category totals that do not match your current course plan.</li>
-          </ul>
-          <p><strong>Reorganize or remove items as needed for your course.</strong></p>
+          <p>Go to <strong>Grades → Gradebook setup</strong> and confirm that your grade items, categories, point values, and weights reflect your current grading plan. Remove any duplicate or obsolete items.</p>
         </div>
 
         <div class="subsection" id="external-tools">
           <h3>Check Publisher and External-Tool Activities</h3>
-          <p>Publisher integrations and other external tools often require additional setup after a course has been imported.</p>
-          <p>If your course uses Connect, Achieve, Aktiv, Lumen, or another publisher or external platform, open the activities you plan to use and confirm that they are connected to the correct course or section for the current semester.</p>
-          <p>If an external activity asks you to select, pair, or link a course, make sure you are connecting it to the <strong>current semester's</strong> publisher course rather than the previous one.</p>
-          <p>If you have questions about anything you see while reviewing the imported course, or would like help with dates, the gradebook, publisher integrations, or general Moodle organization, <a href="mailto:cie@mvnu.edu">contact CIE</a>. We are happy to help.</p>
+          <p>Publisher integrations and other external tools may require additional setup after importing a course.</p>
+          <p>If applicable, open your external-tool activities and confirm that they're connected to the correct course or section for the new semester. <a href="mailto:cie@mvnu.edu">Contact CIE</a> if you need assistance.</p>
         </div>
       </section>
 
       <section id="turnitin" aria-labelledby="turnitin-heading">
         <h2 id="turnitin-heading">If Your Course Uses Turnitin</h2>
-        <p>There are two types of Turnitin activities you may encounter after importing an older course.</p>
+        
+         <p>There are two types of Turnitin activities you may encounter after importing an older course.</p>
 
         <div class="subsection" id="moodle-assignment-turnitin">
           <h3>Regular Moodle Assignments with Turnitin Enabled</h3>
@@ -756,41 +727,23 @@
             </ul>
             <p>If you encounter any of these problems, <a href="mailto:cie@mvnu.edu"><strong>contact CIE</strong></a>. We can identify what happened and help determine the best way to repair or replace the activity.</p>
             <p>In most cases, the best solution for a problematic legacy Turnitin Assignment 2 activity is to replace it with a <strong>regular Moodle Assignment with Turnitin enabled</strong>.</p>
-            <p>You can also choose to replace a working legacy Turnitin Assignment 2 activity with a regular Moodle Assignment whenever it is practical to do so.</p>
+            
           </div>
         </div>
-      </section>
-
-      <section id="final-check" aria-labelledby="final-heading">
-        <h2 id="final-heading">Final Course Check</h2>
-        <p>Before students begin working in the course, review the site from top to bottom and confirm that:</p>
-        <ul>
-          <li>all required course content imported successfully;</li>
-          <li>activity and assignment dates have been updated;</li>
-          <li>the course sections are organized correctly;</li>
-          <li>the gradebook reflects your current grading plan;</li>
-          <li>Turnitin activities you intend to use are present and working;</li>
-          <li>publisher or external-tool links are connected to the correct current-semester course; and</li>
-          <li>there are no unintended duplicate activities, gradebook items, or sections.</li>
-        </ul>
-        <p>Taking a few minutes to complete this review at the beginning of the semester can prevent problems later once students begin completing and submitting work.</p>
-      </section>
-
+      </section>   
+        
       <section class="contact-box" id="help" aria-labelledby="help-heading">
         <h2 id="help-heading">Need Help?</h2>
-        <p>If you have trouble importing a course or notice anything unusual afterward, email the <strong>Center for Innovative Education</strong> at <a href="mailto:cie@mvnu.edu">cie@mvnu.edu</a>.</p>
-        <p>We're happy to help with course imports, dates, gradebook organization, Turnitin, publisher integrations, and other Moodle questions.</p>
+        <p>If you have questions or encounter problems while importing or preparing your Moodle course, contact the <strong>Center for Innovative Education</strong> at <a href="mailto:cie@mvnu.edu">cie@mvnu.edu</a>. We're happy to help!</p>
       </section>
     </main>
 
     <nav class="toc" aria-label="On this page">
       <h2>On this page</h2>
       <ol>
-        <li><a href="#before-you-begin">Before you begin</a></li>
         <li><a href="#import">Import course content</a></li>
         <li><a href="#after-import">After the import</a></li>
         <li><a href="#turnitin">Turnitin activities</a></li>
-        <li><a href="#final-check">Final course check</a></li>
         <li><a href="#help">Need help?</a></li>
       </ol>
     </nav>
